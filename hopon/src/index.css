@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base body (stable, never overridden) */
+body {
+  background: #020617;
+  color: #f9fafb;
+}
+
+/* ================= AUTH / NEON EFFECTS ================= */
+
+.auth-glow {
+  box-shadow: 0 0 60px rgba(99, 102, 241, 0.35);
+}
+
+.auth-border {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  padding: 1px;
+  border-radius: 1rem;
+}
+
+/* Aurora background */
+.app-bg
+ {
+  background: radial-gradient(circle at top left, #4338ca, #020617 40%),
+              radial-gradient(circle at bottom right, #7c3aed, #020617 50%);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  border-radius: 1.25rem;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Neon / Dark */
+.neon .glass-card,
+.dark .glass-card {
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ☀️ Light Mode */
+.light .glass-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ☀️ LIGHT MODE — DISABLE GLASS EFFECT */
+.light .glass-card {
+  backdrop-filter: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Neon border */
+.neon-border {
+  padding: 2px;
+  border-radius: 1.4rem;
+  background: linear-gradient(120deg, #6366f1, #a855f7, #ec4899);
+}
+
+/* Gradient moving text */
+@keyframes gradientText {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899, #22d3ee);
+  background-size: 300% 300%;
+  animation: gradientText 5s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scanlines */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* 3D tilt */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+
+/* Shimmer button */
+.btn-shimmer {
+  background: linear-gradient(90deg, #6366f1, #7c3aed, #ec4899);
+}
+
+/* ================= 🔮 HOLOGRAM AVATAR ================= */
+
+.hologram-wrapper {
+  width: 160px;
+  height: 160px;
+  perspective: 800px;
+  position: relative;
+}
+
+.hologram-avatar {
+  border-radius: 9999px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 30px rgba(168, 85, 247, 0.7),
+    0 0 60px rgba(99, 102, 241, 0.4);
+  position: relative;
+  z-index: 2;
+}
+
+/* Neon pulse ring */
+.hologram-ring {
+  background: conic-gradient(
+    from 0deg,
+    #6366f1,
+    #a855f7,
+    #ec4899,
+    #22d3ee,
+    #6366f1
+  );
+  filter: blur(12px);
+  opacity: 0.8;
+  animation: spin 6s linear infinite;
+}
+
+/* Scanning light */
+.hologram-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35),
+    transparent 70%
+  );
+  animation: scan 3s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ================= 🔥 3D FEED CARD ================= */
+
+.card-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.card-3d::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, #6366f1, #a855f7, #ec4899);
+  opacity: 0;
+  filter: blur(20px);
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.card-3d:hover::before {
+  opacity: 0.8;
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* =========================
+   🌈 GLOBAL THEMES (SAFE)
+========================= */
+
+/* 🔮 NEON THEME */
+.neon {
+  --app-bg: radial-gradient(circle at top left, #4338ca, #020617 40%),
+            radial-gradient(circle at bottom right, #7c3aed, #020617 50%);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --nav-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* 🌑 DARK THEME */
+.dark {
+  --app-bg: #020617;
+  --card-bg: #0f172a;
+  --nav-bg: rgba(2, 6, 23, 0.85);
+}
+
+/* ☀️ LIGHT THEME */
+.light {
+  --app-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+
+  /* Light theme text overrides */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+}
+
+/* Apply ONLY to background containers */
+.app-bg {
+  background: var(--app-bg);
+}
+
+/* Themed glass cards */
+.glass-card {
+  background: var(--card-bg);
+}
+
+/* Themed navbar */
+.nav-theme {
+  background: var(--nav-bg);
+}
+/* ☀️ LIGHT MODE — TURN OFF NEON / SCAN EFFECTS */
+
+.light .hologram-ring,
+.light .hologram-scan,
+.light .scanlines::after {
+  display: none;
+}
+
+.light .card-3d::before {
+  opacity: 0;
+}
+/* ☀️ LIGHT MODE TEXT FIX */
+
+.light {
+  color: var(--text-primary);
+}
+
+.light .text-textSecondary {
+  color: var(--text-secondary);
+}
+
+.light .gradient-text {
+  -webkit-text-fill-color: initial;
+  color: #4f46e5;
+  animation: none;
+}
+/* =========================
+   ☀️ LIGHT MODE HARD RESET
+========================= */
+
+.light * {
+  opacity: 1 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Remove aurora + scan backgrounds in light */
+.light .bg-aurora {
+  background: #f8fafc !important;
+}
+
+.light .scanlines::after {
+  display: none !important;
+}
+/* ☀️ LIGHT MODE TEXT FORCE */
+
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light h5,
+.light h6,
+.light p,
+.light span,
+.light div {
+  color: #0f172a !important;
+}
+
+.light .text-textSecondary {
+  color: #475569 !important;
+}
